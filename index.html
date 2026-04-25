@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Notes - Ứng dụng ghi chú hiện đại</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i data-lucide="sticky-note"></i>
+                    <span> Notes </span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-filter="all">
+                    <i data-lucide="layout-grid"></i> Tất cả ghi chú
+                </button>
+                <button class="nav-item" data-filter="pinned">
+                    <i data-lucide="pin"></i> Đã ghim
+                </button>
+                <button class="nav-item" data-filter="has-checklist">
+                    <i data-lucide="check-square"></i> Có checklist
+                </button>
+            </nav>
+
+            <div class="sidebar-section">
+                <h3>Tags</h3>
+                <div id="tags-list" class="tags-list">
+                    <!-- Tags will be rendered here -->
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button id="theme-toggle" class="theme-toggle">
+                    <i data-lucide="moon" class="moon-icon"></i>
+                    <i data-lucide="sun" class="sun-icon"></i>
+                    <span>Chế độ tối</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="search-bar">
+                    <i data-lucide="search"></i>
+                    <input type="text" id="search-input" placeholder="Tìm kiếm ghi chú, tag...">
+                </div>
+                <div class="header-actions">
+                    <button id="add-note-btn" class="btn btn-primary">
+                        <i data-lucide="plus"></i> Ghi chú mới
+                    </button>
+                </div>
+            </header>
+
+            <div class="content-body">
+                <div class="filter-info" id="filter-info">
+                    <h2 id="current-view-title">Tất cả ghi chú</h2>
+                    <div class="sort-options">
+                        <select id="sort-select">
+                            <option value="newest">Mới nhất</option>
+                            <option value="oldest">Cũ nhất</option>
+                            <option value="alphabetical">A-Z</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="notes-grid" class="notes-grid">
+                    <!-- Notes will be rendered here -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Pomodoro Timer (Floating) -->
+        <div class="pomodoro-timer" id="pomodoro-timer">
+            <div class="timer-header">
+                <span id="timer-label">Time</span>
+                <button id="timer-minimize"><i data-lucide="minus"></i></button>
+            </div>
+            <div class="timer-display" id="timer-display">25:00</div>
+            <div class="timer-controls">
+                <button id="timer-start-pause"><i data-lucide="play"></i></button>
+                <button id="timer-reset"><i data-lucide="rotate-ccw"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Note Modal -->
+    <div id="note-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <input type="text" id="modal-title" placeholder="Tiêu đề ghi chú..." class="title-input">
+                <div class="modal-actions">
+                    <button id="pin-note-btn" title="Ghim ghi chú"><i data-lucide="pin"></i></button>
+                    <button id="delete-note-btn" title="Xóa ghi chú"><i data-lucide="trash-2"></i></button>
+                    <button id="close-modal-btn" title="Đóng"><i data-lucide="x"></i></button>
+                </div>
+            </div>
+            
+            <div class="modal-toolbar">
+                <button class="format-btn" data-command="bold" title="In đậm"><b>B</b></button>
+                <button class="format-btn" data-command="italic" title="In nghiêng"><i>I</i></button>
+                <button class="format-btn" id="add-checklist-btn" title="Thêm checklist"><i data-lucide="check-square"></i></button>
+                <div class="tag-input-wrapper">
+                    <i data-lucide="tag"></i>
+                    <input type="text" id="tag-input" placeholder="Thêm tag (nhấn Enter)">
+                </div>
+            </div>
+
+            <div id="modal-tags" class="modal-tags"></div>
+
+            <div class="modal-body">
+                <div id="modal-content" contenteditable="true" class="content-editor" data-placeholder="Bắt đầu viết gì đó..."></div>
+                
+                <div id="checklist-container" class="checklist-container">
+                    <!-- Checklist items will be here -->
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <span id="last-saved">Đã lưu lúc: --:--</span>
+                <div class="progress-wrapper" id="progress-wrapper" style="display: none;">
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                    <span id="progress-text">0% hoàn thành</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
